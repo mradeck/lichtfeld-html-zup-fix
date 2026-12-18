@@ -30,7 +30,7 @@ class HtmlZupPanel(lf.ui.Panel):
         self._path = ""
         self._overwrite = False
         self._export_idx = 0
-        self._fix_idx = 1  # files exported before 26.2.1 came from upside-down data
+        self._fix_idx = 1  # files exported before v26.12.2.0 came from upside-down data
         self._status = ""
         self._color = (1.0, 1.0, 1.0, 1.0)
         self._pending = None      # (export path, up) we are waiting for
@@ -94,7 +94,7 @@ class HtmlZupPanel(lf.ui.Panel):
         changed, idx = ui.combo("Oben##zup_fix_up", self._fix_idx, _UP_ITEMS)
         if changed:
             self._fix_idx = idx
-        ui.text_disabled("Exporte bis Version 26.1.1 brauchen meist -Z oben. Steht eine korrigierte Datei "
+        ui.text_disabled("Exporte bis Version v26.12.1.0 brauchen meist -Z oben. Steht eine korrigierte Datei "
                          "kopfüber, mit der anderen Einstellung nochmal korrigieren.")
         changed, val = ui.checkbox("Original überschreiben (sonst *_zup.html)", self._overwrite)
         if changed:

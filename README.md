@@ -1,6 +1,6 @@
 # HTML Z-up Fix (LichtFeld Studio plugin)
 
-Version 26.2.1
+Version v26.12.2.0
 
 Two fixes for Z-up drone and survey scenes in LichtFeld Studio v0.5.4.x:
 
@@ -51,7 +51,7 @@ Tab **HTML Z-up** in the right panel:
 | Setting | Viewer rotation | Use for |
 |---|---|---|
 | +Z oben | `(-90, 0, 0)` | scenes that look right in LichtFeld with Up axis = +Z, e.g. after "Richtig herum drehen" |
-| -Z oben | `(90, 0, 0)` | data still stored upside down; this was the only behaviour of 26.1.1 |
+| -Z oben | `(90, 0, 0)` | data still stored upside down; this was the only behaviour of v26.12.1.0 |
 
 ## Without LichtFeld Studio
 
@@ -72,8 +72,21 @@ for the HTML export, the HTML part of this plugin is no longer needed.
 
 ## Versioning
 
-Versions follow `YY.push.iteration`, for example 26.2.1. See
-[CHANGELOG.md](CHANGELOG.md).
+Versions follow `vYY.MM.major.subversion`, the same scheme as the
+author's other projects:
+
+| Part | Meaning | Example |
+|---|---|---|
+| `YY` | two-digit year of the release | `26` |
+| `MM` | two-digit month of the release (leading zero) | `12` |
+| `major` | running release number (1, 2, 3, ...) | `2` |
+| `subversion` | hotfix or bugfix on that release (0, 1, ...) | `0` |
+
+A new release sets `major` + 1 and `subversion` to 0, with year and month
+of that day. A hotfix only raises `subversion`; year and month stay those of
+the release. `pyproject.toml` stores the version as `YYMM.major.subversion`
+(for example `2612.2.0` for `v26.12.2.0`), git tags use the display form
+(`v26.12.2.0`). See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

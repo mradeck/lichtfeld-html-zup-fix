@@ -3,7 +3,7 @@
 Usage:  python fix_html_zup.py export.html [out.html] [--up=+z|--up=-z]
 
 --up=+z (default): the scene looks like LichtFeld with Up axis = +Z.
---up=-z:           for data whose "up" points to -Z (behaviour of version 26.1.1).
+--up=-z:           for data whose "up" points to -Z (behaviour of version v26.12.1.0).
 Default output: export_zup.html next to the input. An already patched file can
 be switched to the other direction.
 """

@@ -8,7 +8,7 @@ setLocalEulerAngles(0, 0, 180) (COLMAP, Y down). This module replaces that
 rotation so that either +Z or -Z of the exported data points up:
 
     up "+z": (-90, 0, 0)  the scene looks like LichtFeld with Up axis = +Z
-    up "-z": ( 90, 0, 0)  for data where "up" points to -Z (the 26.1.1 behaviour)
+    up "-z": ( 90, 0, 0)  for data where "up" points to -Z (the v26.12.1.0 behaviour)
 
 A file that was already patched can be switched to the other direction.
 """
