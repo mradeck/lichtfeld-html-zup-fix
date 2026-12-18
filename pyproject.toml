@@ -1,7 +1,7 @@
 [project]
 name = "html_zup_fix"
-version = "26.1.1"
-description = "HTML viewer export that keeps Z up, plus a fixer for existing HTML exports"
+version = "26.2.1"
+description = "Turn upside-down splats over and export HTML viewers with Z up"
 requires-python = ">=3.12"
 dependencies = []
 

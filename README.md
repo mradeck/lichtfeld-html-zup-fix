@@ -1,15 +1,19 @@
 # HTML Z-up Fix (LichtFeld Studio plugin)
 
-Version 26.1.1
+Version 26.2.1
 
-LichtFeld Studio v0.5.4.x writes HTML viewers (SuperSplat Viewer 1.9.0) that
-always load the splat with a fixed `setLocalEulerAngles(0, 0, 180)` rotation
-(COLMAP convention, Y down), whatever the project's up axis is. Z-up scenes,
-such as drone or georeferenced captures, then lie on their side in the
-exported viewer.
+Two fixes for Z-up drone and survey scenes in LichtFeld Studio v0.5.4.x:
 
-This plugin changes that rotation to `(90, 0, 0)` and converts the start
-camera (position and target), so the framing stays the same and Z points up.
+1. **Upside-down splats.** Some COLMAP reconstructions store "up" as -Z.
+   With the project's Up axis set to +Z, the orbit camera then turns the
+   scene upside down on the first click. The plugin detects this and turns
+   the splat over (180° about X).
+2. **HTML viewer export.** LichtFeld writes HTML viewers (SuperSplat Viewer
+   1.9.0) that always load the splat with a fixed
+   `setLocalEulerAngles(0, 0, 180)` rotation (COLMAP convention, Y down),
+   whatever the project's up axis is. Z-up scenes then lie on their side.
+   The plugin replaces that rotation so Z points up and converts the start
+   camera.
 
 ## Install
 
@@ -27,31 +31,48 @@ and restart LichtFeld Studio.
 
 Tab **HTML Z-up** in the right panel:
 
-- **HTML exportieren (Z oben)**: exports the selected splat (or all splats)
-  as an HTML viewer and patches the file right after the export finishes.
+- **Ausrichtung des Splats**
+  - **Erkennen** estimates whether the selected splat (or all splats) has
+    +Z or -Z up. It looks at where tall objects such as buildings and
+    trees stick out of the ground, so it suits outdoor and drone scenes.
+  - **Richtig herum drehen (180° um X)** rotates the selected splat (or all
+    splats) 180° about X. Undo with Ctrl+Z. Save the project afterwards; the
+    rotation is also baked into every export.
+- **HTML exportieren**: exports the selected splat (or all splats) as an
+  HTML viewer and patches the file right after the export finishes.
+  "Oben": Auto (detected), +Z or -Z.
 - **Bestehende HTML korrigieren**: takes an HTML file or a folder and writes
-  `*_zup.html` next to each file (or overwrites it, if ticked).
+  `*_zup.html` next to each file (or overwrites it, if ticked). Choose +Z or
+  -Z. If a patched file shows the scene upside down, patch it again with the
+  other setting.
+
+### Which direction?
+
+| Setting | Viewer rotation | Use for |
+|---|---|---|
+| +Z oben | `(-90, 0, 0)` | scenes that look right in LichtFeld with Up axis = +Z, e.g. after "Richtig herum drehen" |
+| -Z oben | `(90, 0, 0)` | data still stored upside down; this was the only behaviour of 26.1.1 |
 
 ## Without LichtFeld Studio
 
 `tools/fix_html_zup.py` patches an exported HTML file from the command line:
 
 ```
-python tools/fix_html_zup.py export.html [out.html]
+python tools/fix_html_zup.py export.html [out.html] [--up=+z|--up=-z]
 ```
 
-Default output is `export_zup.html` next to the input. Camera animation
-tracks (`animTracks`) are not converted.
+Default is `--up=+z`; default output is `export_zup.html` next to the input.
+Camera animation tracks (`animTracks`) are not converted.
 
 ## Compatibility
 
 Tested with LichtFeld Studio v0.5.4.3 (build `06c9a0406`) and its embedded
 SuperSplat Viewer 1.9.0. If a later LichtFeld version gets an up-axis option
-for the HTML export, this plugin is no longer needed.
+for the HTML export, the HTML part of this plugin is no longer needed.
 
 ## Versioning
 
-Versions follow `YY.push.iteration`, for example 26.1.1. See
+Versions follow `YY.push.iteration`, for example 26.2.1. See
 [CHANGELOG.md](CHANGELOG.md).
 
 ## License
