@@ -3,6 +3,23 @@
 Version format `vYY.MM.major.subversion`, see the README. Versions 26.1.1 and
 26.2.1 were renamed to v26.12.1.0 and v26.12.2.0; the code is unchanged.
 
+## v26.12.3.0 (2026-12-25)
+
+- New: "Open HTML in browser" and "Show in folder" for the last exported or
+  fixed file.
+- New: panel language German or English, switchable at the top of the tab. The
+  choice is saved. Default is LichtFeld's language if available, else English.
+- Fixed: in LichtFeld v0.5.5 the export status stayed on an old value until the
+  mouse was moved over the panel.
+
+## v26.12.2.1 (2026-12-25)
+
+- Fixed: in LichtFeld v0.5.5 the panel layout got scrambled after a detection,
+  so the export button sat below the dropdown for fixing existing files. The
+  panel now always draws the same widgets in the same order.
+- Changed: the two "Oben" dropdowns are gone. Exporting and fixing now have one
+  button per direction (+Z, -Z; export also automatic).
+
 ## v26.12.2.0 (2026-12-18)
 
 - New: "Ausrichtung des Splats" in the plugin tab. "Erkennen" estimates
