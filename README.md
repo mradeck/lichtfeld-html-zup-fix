@@ -1,6 +1,6 @@
 # HTML Z-up Fix (LichtFeld Studio plugin)
 
-Version v26.12.3.0
+Version v26.12.3.1
 
 Two fixes for Z-up drone and survey scenes in LichtFeld Studio v0.5.4.x and v0.5.5:
 
@@ -50,7 +50,8 @@ switched at the top of the tab:
 - **Export HTML**: exports the selected splat (or all splats) as an
   HTML viewer and patches the file right after the export finishes.
   One button each for +Z up, -Z up and automatic (detected).
-  **Open HTML in browser** and **Show in folder** then open the last file.
+- **Result**: shows how the last export or fix went. The green button carries the
+  file name and opens the file in the browser; **Show in folder** shows where it is.
 - **Fix existing HTML**: takes an HTML file or a folder and writes
   `*_zup.html` next to each file (or overwrites it, if ticked). Use the +Z or
   -Z button. If a patched file shows the scene upside down, patch it again with the

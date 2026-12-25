@@ -3,6 +3,11 @@
 Version format `vYY.MM.major.subversion`, see the README. Versions 26.1.1 and
 26.2.1 were renamed to v26.12.1.0 and v26.12.2.0; the code is unchanged.
 
+## v26.12.3.1 (2026-12-25)
+
+- Changed: the status message and the buttons to open the file are now together
+  under "Result", right below the export buttons. The button shows the file name.
+
 ## v26.12.3.0 (2026-12-25)
 
 - New: "Open HTML in browser" and "Show in folder" for the last exported or

@@ -33,6 +33,14 @@ def _load_language():
     return lang if lang in codes else "en"
 
 
+def _shorten(name, limit=52):
+    """Cut long file names in the middle so they fit on a button."""
+    if len(name) <= limit:
+        return name
+    tail = limit // 2
+    return f"{name[:limit - tail - 1]}…{name[-tail:]}"
+
+
 class HtmlZupPanel(lf.ui.Panel):
     id = "html_zup_fix.main_panel"
     label = "HTML Z-up"
@@ -106,8 +114,16 @@ class HtmlZupPanel(lf.ui.Panel):
         for key, up in _EXPORT_BUTTONS:
             if ui.button_styled(f"{t(key)}##zup_{key}", "primary", (-1, 32 * scale)) and not busy:
                 self._start_export(up)
-        ui.text_wrapped(t("last", name=self._last.name) if self._last else t("last_none"))
-        if ui.button_styled(t("open_html") + "##zup_open_html", "success", (-1, 28 * scale)):
+
+        ui.spacing()
+        ui.separator()
+        ui.spacing()
+
+        # Result of the last export or fix, with the file to click on
+        ui.label(t("result"))
+        ui.text_colored(t(self._status[0], **self._status[1]) if self._status else t("no_result"), self._color)
+        text = t("open_html", name=_shorten(self._last.name)) if self._last else t("open_none")
+        if ui.button_styled(text + "##zup_open_html", "success", (-1, 36 * scale)):
             self._open_last(folder=False)
         if ui.button(t("open_folder") + "##zup_open_folder", (-1, 0)):
             self._open_last(folder=True)
@@ -135,9 +151,6 @@ class HtmlZupPanel(lf.ui.Panel):
             if ui.button_styled(f"{t(key)}##zup_{key}", "secondary", (-1, 28 * scale)):
                 self._fix_existing(up)
 
-        ui.spacing()
-        status = t(self._status[0], **self._status[1]) if self._status else " "
-        ui.text_colored(status, self._color)
 
     def on_update(self, doc):
         # v0.5.5 redraws the panel only when this returns True (or on input).
